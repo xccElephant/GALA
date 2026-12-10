@@ -28,6 +28,7 @@
 **[论文 (DOI)](https://doi.org/10.1145/3829340.3842289)** |
 **[HF 模型 (Model)](https://huggingface.co/ChuchengXiang/GALA-0.7B)** |
 **[HF 数据集 (Dataset)](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset)** |
+**[X 帖文](https://x.com/ChuchengXiang/status/2127842439142789268)** |
 **[English](README.md)** |
 **简体中文**
 
@@ -35,8 +36,10 @@
   <a href="https://arxiv.org/abs/2610.28280"><img src="https://img.shields.io/badge/arXiv-2610.28280-b31b1b.svg" alt="arXiv"></a>
   <a href="https://doi.org/10.1145/3829340.3842289"><img src="https://img.shields.io/badge/SIGGRAPH%20Asia-2026-0b5394.svg" alt="SIGGRAPH Asia 2026"></a>
   <a href="https://xccelephant.github.io/paper/gala/"><img src="https://img.shields.io/badge/Project-Page-blue.svg" alt="Project Page"></a>
+  <a href="https://xccelephant.github.io/paper/gala/#video"><img src="https://img.shields.io/badge/Demo-Video-ff0000.svg?logo=youtube&logoColor=white" alt="Demo Video"></a>
   <a href="https://huggingface.co/ChuchengXiang/GALA-0.7B"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-GALA--0.7B-yellow.svg" alt="HF Model"></a>
   <a href="https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-3DISH-yellow.svg" alt="HF Dataset"></a>
+  <a href="https://x.com/ChuchengXiang/status/2127842439142789268"><img src="https://img.shields.io/badge/X-Post-000000.svg?logo=x&logoColor=white" alt="X Post"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="Apache 2.0"></a>
 </p>
 
@@ -44,25 +47,16 @@
 
 > **TL;DR：** **GALA** 是一个仅 **0.7B** 参数量的点云几何感知多模态语言模型（[Utonia](https://github.com/Pointcept/Utonia) + [Qwen3-0.6B](https://github.com/QwenLM/Qwen3)），能够自回归预测 6D 物体位姿以实现指令约束下的精细 3D 摆放——推理仅需 **~3 GB 显存**、**~1 秒/物体**，在精细收纳约束（`Within`）上达到 **65.62%**，大幅超越 **120B–397B** 零样本大模型（`GPT-OSS-120B` 为 **22.53%**，`Qwen3.5-397B-A17B` 为 **17.35%**）。
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="assets/demo_rollout.gif" alt="GALA 自回归摆放演示" width="100%"><br>
-      <sub><b>指令约束下的自回归精细摆放</b>（桌面、开放式书架与柜体内部）</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="assets/demo_agent.gif" alt="GALA Plan-Place-Verify Agent 演示" width="100%"><br>
-      <sub><b>Plan–Place–Verify 场景 Agent</b>（Unreal Engine 文本驱动场景搭建）</sub>
-    </td>
-  </tr>
-</table>
-
 <p align="center">
-  <a href="https://xccelephant.github.io/paper/gala/"><b>前往项目主页观看完整 3 分钟高清演示视频 &rarr;</b></a>
+  <a href="https://xccelephant.github.io/paper/gala/#video">
+    <img src="assets/teaser.png" alt="GALA Teaser — 点击观看完整演示视频" width="96%">
+  </a>
 </p>
 
 <p align="center">
-  <img src="assets/teaser.png" alt="GALA Teaser" width="96%">
+  <a href="https://xccelephant.github.io/paper/gala/#video"><b>&#9654; 观看项目主页完整 3 分钟高清演示视频</b></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://xccelephant.github.io/paper/gala/static/videos/gala_demo.mp4"><b>MP4 直链</b></a>
 </p>
 
 ## 🔥 最新动态 (News)

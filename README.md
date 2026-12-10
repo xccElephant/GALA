@@ -28,6 +28,7 @@
 **[Paper (DOI)](https://doi.org/10.1145/3829340.3842289)** |
 **[HF Model](https://huggingface.co/ChuchengXiang/GALA-0.7B)** |
 **[HF Dataset](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset)** |
+**[X Thread](https://x.com/ChuchengXiang/status/2127842439142789268)** |
 **English** |
 **[简体中文](README_zh.md)**
 
@@ -35,8 +36,10 @@
   <a href="https://arxiv.org/abs/2610.28280"><img src="https://img.shields.io/badge/arXiv-2610.28280-b31b1b.svg" alt="arXiv"></a>
   <a href="https://doi.org/10.1145/3829340.3842289"><img src="https://img.shields.io/badge/SIGGRAPH%20Asia-2026-0b5394.svg" alt="SIGGRAPH Asia 2026"></a>
   <a href="https://xccelephant.github.io/paper/gala/"><img src="https://img.shields.io/badge/Project-Page-blue.svg" alt="Project Page"></a>
+  <a href="https://xccelephant.github.io/paper/gala/#video"><img src="https://img.shields.io/badge/Demo-Video-ff0000.svg?logo=youtube&logoColor=white" alt="Demo Video"></a>
   <a href="https://huggingface.co/ChuchengXiang/GALA-0.7B"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-GALA--0.7B-yellow.svg" alt="HF Model"></a>
   <a href="https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-3DISH-yellow.svg" alt="HF Dataset"></a>
+  <a href="https://x.com/ChuchengXiang/status/2127842439142789268"><img src="https://img.shields.io/badge/X-Post-000000.svg?logo=x&logoColor=white" alt="X Post"></a>
   <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="Apache 2.0"></a>
 </p>
 
@@ -44,25 +47,16 @@
 
 > **TL;DR:** **GALA** is a **0.7B** point-cloud geometry-aware multimodal LLM ([Utonia](https://github.com/Pointcept/Utonia) + [Qwen3-0.6B](https://github.com/QwenLM/Qwen3)) that autoregressively predicts 6D object poses for fine-grained, instruction-controlled 3D placement—running in **~3 GB VRAM** and **~1s/object**, while outperforming **120B–397B** zero-shot LLMs by **3×–4×** on containment placement (`Within`: **65.62%** vs. **22.53%** for `GPT-OSS-120B` and **17.35%** for `Qwen3.5-397B-A17B`).
 
-<table>
-  <tr>
-    <td align="center" width="50%">
-      <img src="assets/demo_rollout.gif" alt="GALA Autoregressive Placement Demo" width="100%"><br>
-      <sub><b>Autoregressive Instruction-Conditioned Placement</b> (tabletops, shelves &amp; cabinets)</sub>
-    </td>
-    <td align="center" width="50%">
-      <img src="assets/demo_agent.gif" alt="GALA Plan-Place-Verify Agent Demo" width="100%"><br>
-      <sub><b>Plan–Place–Verify Scene Agent</b> (text-driven layout in Unreal Engine)</sub>
-    </td>
-  </tr>
-</table>
-
 <p align="center">
-  <a href="https://xccelephant.github.io/paper/gala/"><b>Watch the full 3-minute HD demo video on the Project Page &rarr;</b></a>
+  <a href="https://xccelephant.github.io/paper/gala/#video">
+    <img src="assets/teaser.png" alt="GALA Teaser — Click to watch the full demo video" width="96%">
+  </a>
 </p>
 
 <p align="center">
-  <img src="assets/teaser.png" alt="GALA Teaser" width="96%">
+  <a href="https://xccelephant.github.io/paper/gala/#video"><b>&#9654; Watch Full 3-Minute Demo Video on the Project Page</b></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://xccelephant.github.io/paper/gala/static/videos/gala_demo.mp4"><b>Direct MP4</b></a>
 </p>
 
 ## 🔥 News
