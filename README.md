@@ -48,16 +48,12 @@
 > **TL;DR:** **GALA** is a **0.7B** point-cloud geometry-aware multimodal LLM ([Utonia](https://github.com/Pointcept/Utonia) + [Qwen3-0.6B](https://github.com/QwenLM/Qwen3)) that autoregressively predicts 6D object poses for fine-grained, instruction-controlled 3D placement—running in **~3 GB VRAM** and **~1s/object**, while outperforming **120B–397B** zero-shot LLMs by **3×–4×** on containment placement (`Within`: **65.62%** vs. **22.53%** for `GPT-OSS-120B` and **17.35%** for `Qwen3.5-397B-A17B`).
 
 <p align="center">
-  <a href="https://xccelephant.github.io/paper/gala/#video">
-    <img src="assets/teaser.png" alt="GALA Teaser — Click to watch the full demo video" width="96%">
-  </a>
+  <img src="assets/teaser.png" alt="GALA Teaser" width="96%">
 </p>
 
-<p align="center">
-  <a href="https://xccelephant.github.io/paper/gala/#video"><b>&#9654; Watch Full 3-Minute Demo Video on the Project Page</b></a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://xccelephant.github.io/paper/gala/static/videos/gala_demo.mp4"><b>Direct MP4</b></a>
-</p>
+## 🎬 Demo Video
+
+https://github.com/user-attachments/assets/8dd7568a-dfce-4542-a063-01cf7fb72bb1
 
 ## 🔥 News
 

@@ -48,16 +48,12 @@
 > **TL;DR：** **GALA** 是一个仅 **0.7B** 参数量的点云几何感知多模态语言模型（[Utonia](https://github.com/Pointcept/Utonia) + [Qwen3-0.6B](https://github.com/QwenLM/Qwen3)），能够自回归预测 6D 物体位姿以实现指令约束下的精细 3D 摆放——推理仅需 **~3 GB 显存**、**~1 秒/物体**，在精细收纳约束（`Within`）上达到 **65.62%**，大幅超越 **120B–397B** 零样本大模型（`GPT-OSS-120B` 为 **22.53%**，`Qwen3.5-397B-A17B` 为 **17.35%**）。
 
 <p align="center">
-  <a href="https://xccelephant.github.io/paper/gala/#video">
-    <img src="assets/teaser.png" alt="GALA Teaser — 点击观看完整演示视频" width="96%">
-  </a>
+  <img src="assets/teaser.png" alt="GALA Teaser" width="96%">
 </p>
 
-<p align="center">
-  <a href="https://xccelephant.github.io/paper/gala/#video"><b>&#9654; 观看项目主页完整 3 分钟高清演示视频</b></a>
-  &nbsp;&middot;&nbsp;
-  <a href="https://xccelephant.github.io/paper/gala/static/videos/gala_demo.mp4"><b>MP4 直链</b></a>
-</p>
+## 🎬 演示视频 (Demo Video)
+
+https://github.com/user-attachments/assets/8dd7568a-dfce-4542-a063-01cf7fb72bb1
 
 ## 🔥 最新动态 (News)
 
