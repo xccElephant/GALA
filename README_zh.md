@@ -31,11 +31,63 @@
 **[English](README.md)** |
 **简体中文**
 
+<p>
+  <a href="https://arxiv.org/abs/2610.28280"><img src="https://img.shields.io/badge/arXiv-2610.28280-b31b1b.svg" alt="arXiv"></a>
+  <a href="https://doi.org/10.1145/3829340.3842289"><img src="https://img.shields.io/badge/SIGGRAPH%20Asia-2026-0b5394.svg" alt="SIGGRAPH Asia 2026"></a>
+  <a href="https://xccelephant.github.io/paper/gala/"><img src="https://img.shields.io/badge/Project-Page-blue.svg" alt="Project Page"></a>
+  <a href="https://huggingface.co/ChuchengXiang/GALA-0.7B"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-GALA--0.7B-yellow.svg" alt="HF Model"></a>
+  <a href="https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-3DISH-yellow.svg" alt="HF Dataset"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="Apache 2.0"></a>
+</p>
+
 </div>
+
+> **TL;DR：** **GALA** 是一个仅 **0.7B** 参数量的点云几何感知多模态语言模型（[Utonia](https://github.com/Pointcept/Utonia) + [Qwen3-0.6B](https://github.com/QwenLM/Qwen3)），能够自回归预测 6D 物体位姿以实现指令约束下的精细 3D 摆放——推理仅需 **~3 GB 显存**、**~1 秒/物体**，在精细收纳约束（`Within`）上达到 **65.62%**，大幅超越 **120B–397B** 零样本大模型（`GPT-OSS-120B` 为 **22.53%**，`Qwen3.5-397B-A17B` 为 **17.35%**）。
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/demo_rollout.gif" alt="GALA 自回归摆放演示" width="100%"><br>
+      <sub><b>指令约束下的自回归精细摆放</b>（桌面、开放式书架与柜体内部）</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/demo_agent.gif" alt="GALA Plan-Place-Verify Agent 演示" width="100%"><br>
+      <sub><b>Plan–Place–Verify 场景 Agent</b>（Unreal Engine 文本驱动场景搭建）</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <a href="https://xccelephant.github.io/paper/gala/"><b>前往项目主页观看完整 3 分钟高清演示视频 &rarr;</b></a>
+</p>
 
 <p align="center">
   <img src="assets/teaser.png" alt="GALA Teaser" width="96%">
 </p>
+
+## 🔥 最新动态 (News)
+
+- **[2026-12]** 在吉隆坡 **SIGGRAPH Asia 2026** *CAD and Generation* 分会场完成口头报告！
+- **[2026-11]** 全面开源训练/推理代码、[**GALA-0.7B**](https://huggingface.co/ChuchengXiang/GALA-0.7B) 权重以及多源 [**3DISH 数据集**](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset)。
+- **[2026-07]** **GALA** 被 **SIGGRAPH Asia 2026** 接收！
+
+## 📊 核心实验结果
+
+**为什么显式点云感知比单纯堆参数更关键：** 在留出测试集的单步物体摆放评测中（整合论文 Table 1 与补充材料 Table 1），仅 **0.7B** 的 GALA（参数量比 `Qwen3.5-397B-A17B` **小 567 倍**）在精细收纳（`Within`）与指令遵循（`Instruction`）指标上大幅领先百亿/千亿级零样本大模型，同时保持极佳的物理合理性：
+
+| 方法 (Method) | 输入模态 | Within ↑ | Instruction ↑ | Float ↓ | Support ↑ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| ATISS | OBB + Cat. | – | – | **0.93%** | **99.20%** |
+| ReSpace | OBB + Cat. | – | – | 5.79% | 94.20% |
+| PlaceIt3D *(补充材料)* | Point Cloud + Instr. | 0.32% | 1.39% | 67.53% | 35.96% |
+| LayoutVLM | OBB + Instr. | 10.96% | 37.71% | 17.05% | 82.91% |
+| DeepSeek-V4-Flash *(零样本，补充材料)* | OBB + Instr. | 11.53% | 30.02% | 17.89% | 84.75% |
+| **Qwen3.5-397B-A17B** *(零样本，补充材料)* | OBB + Instr. | 17.35% | 37.28% | 12.87% | 89.11% |
+| **GPT-OSS-120B** *(零样本)* | OBB + Instr. | <u>22.53%</u> | <u>42.29%</u> | 7.64% | 93.54% |
+| **GALA (Ours, 0.7B)** | **PC + Instr.** | **65.62%** | **78.59%** | <u>4.63%</u> | <u>96.03%</u> |
+
+- **推理效率**：单卡仅占 **~3 GB 显存**、单物体推理约 **~1 秒**（对比多视角图像生成 + FoundationPose 方案需 ~1 分钟/物体，且其 `Within` / `Instruction` 仅为 12.82% / 15.00%）。
+- **人工评测（30 名志愿者，1–5 分制）**：单步摆放物理合理性 / 指令遵循达 **4.5 / 4.5**（`GPT-OSS-120B` 为 **2.7 / 2.4**，`LayoutVLM` 为 **1.9 / 2.0**）；整屋自回归摆放物理 / 美观度达 **3.9 / 4.1**。
 
 ## 简介 (Overview)
 
@@ -147,7 +199,7 @@ python scripts/run_agent.py build-index --dataset imaginarium
 
 ```bash
 python scripts/run_agent.py generate \
-    -m "$(pwd)/checkpoints/<model_dir>" \
+    -m "$(pwd)/checkpoints/GALA-0.7B" \
     -i "I want a modern bedroom with a double bed, two nightstands, and a wardrobe." \
     -b "[[0,0],[4,0],[4,3.5],[0,3.5]]"
 ```
@@ -156,7 +208,7 @@ python scripts/run_agent.py generate \
 
 ```bash
 python scripts/run_agent.py edit \
-    -m "$(pwd)/checkpoints/<model_dir>" \
+    -m "$(pwd)/checkpoints/GALA-0.7B" \
     -s output/agent/generated_scene/generated_scene_layout.json \
     -i "在床的右侧再放一个落地灯"
 ```
@@ -165,7 +217,7 @@ python scripts/run_agent.py edit \
 
 ```bash
 python scripts/run_agent.py batch \
-    -m "$(pwd)/checkpoints/<model_dir>" \
+    -m "$(pwd)/checkpoints/GALA-0.7B" \
     --jobs scenes.json \
     --gpus "0,1,2,3"
 ```

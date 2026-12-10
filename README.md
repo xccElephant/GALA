@@ -31,11 +31,63 @@
 **English** |
 **[简体中文](README_zh.md)**
 
+<p>
+  <a href="https://arxiv.org/abs/2610.28280"><img src="https://img.shields.io/badge/arXiv-2610.28280-b31b1b.svg" alt="arXiv"></a>
+  <a href="https://doi.org/10.1145/3829340.3842289"><img src="https://img.shields.io/badge/SIGGRAPH%20Asia-2026-0b5394.svg" alt="SIGGRAPH Asia 2026"></a>
+  <a href="https://xccelephant.github.io/paper/gala/"><img src="https://img.shields.io/badge/Project-Page-blue.svg" alt="Project Page"></a>
+  <a href="https://huggingface.co/ChuchengXiang/GALA-0.7B"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Model-GALA--0.7B-yellow.svg" alt="HF Model"></a>
+  <a href="https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset"><img src="https://img.shields.io/badge/%F0%9F%A4%97%20Dataset-3DISH-yellow.svg" alt="HF Dataset"></a>
+  <a href="LICENSE"><img src="https://img.shields.io/badge/License-Apache%202.0-green.svg" alt="Apache 2.0"></a>
+</p>
+
 </div>
+
+> **TL;DR:** **GALA** is a **0.7B** point-cloud geometry-aware multimodal LLM ([Utonia](https://github.com/Pointcept/Utonia) + [Qwen3-0.6B](https://github.com/QwenLM/Qwen3)) that autoregressively predicts 6D object poses for fine-grained, instruction-controlled 3D placement—running in **~3 GB VRAM** and **~1s/object**, while outperforming **120B–397B** zero-shot LLMs by **3×–4×** on containment placement (`Within`: **65.62%** vs. **22.53%** for `GPT-OSS-120B` and **17.35%** for `Qwen3.5-397B-A17B`).
+
+<table>
+  <tr>
+    <td align="center" width="50%">
+      <img src="assets/demo_rollout.gif" alt="GALA Autoregressive Placement Demo" width="100%"><br>
+      <sub><b>Autoregressive Instruction-Conditioned Placement</b> (tabletops, shelves &amp; cabinets)</sub>
+    </td>
+    <td align="center" width="50%">
+      <img src="assets/demo_agent.gif" alt="GALA Plan-Place-Verify Agent Demo" width="100%"><br>
+      <sub><b>Plan–Place–Verify Scene Agent</b> (text-driven layout in Unreal Engine)</sub>
+    </td>
+  </tr>
+</table>
+
+<p align="center">
+  <a href="https://xccelephant.github.io/paper/gala/"><b>Watch the full 3-minute HD demo video on the Project Page &rarr;</b></a>
+</p>
 
 <p align="center">
   <img src="assets/teaser.png" alt="GALA Teaser" width="96%">
 </p>
+
+## 🔥 News
+
+- **[2026-12]** Presented **GALA** at **SIGGRAPH Asia 2026** (Kuala Lumpur) in the *CAD and Generation* session!
+- **[2026-11]** Released full training/inference code, [**GALA-0.7B**](https://huggingface.co/ChuchengXiang/GALA-0.7B) weights, and the multi-source [**3DISH Dataset**](https://huggingface.co/datasets/ChuchengXiang/GALA-Dataset).
+- **[2026-07]** **GALA** was accepted to **SIGGRAPH Asia 2026**!
+
+## 📊 Key Results
+
+**Why explicit point-cloud perception beats scale alone:** On the held-out single-object placement benchmark (main paper Table 1 &amp; supplementary Table 1), our **0.7B** geometry-aware model (**567× smaller** than `Qwen3.5-397B-A17B`) achieves dramatic gains on fine-grained containment (`Within`) and instruction adherence while maintaining top physical plausibility:
+
+| Method | Input | Within ↑ | Instruction ↑ | Float ↓ | Support ↑ |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| ATISS | OBB + Cat. | – | – | **0.93%** | **99.20%** |
+| ReSpace | OBB + Cat. | – | – | 5.79% | 94.20% |
+| PlaceIt3D *(supp.)* | Point Cloud + Instr. | 0.32% | 1.39% | 67.53% | 35.96% |
+| LayoutVLM | OBB + Instr. | 10.96% | 37.71% | 17.05% | 82.91% |
+| DeepSeek-V4-Flash *(zero-shot, supp.)* | OBB + Instr. | 11.53% | 30.02% | 17.89% | 84.75% |
+| **Qwen3.5-397B-A17B** *(zero-shot, supp.)* | OBB + Instr. | 17.35% | 37.28% | 12.87% | 89.11% |
+| **GPT-OSS-120B** *(zero-shot)* | OBB + Instr. | <u>22.53%</u> | <u>42.29%</u> | 7.64% | 93.54% |
+| **GALA (Ours, 0.7B)** | **PC + Instr.** | **65.62%** | **78.59%** | <u>4.63%</u> | <u>96.03%</u> |
+
+- **Efficiency:** **~3 GB VRAM** and **~1s/object** on a single GPU (vs. ~1 min/object for multi-view image-generation + FoundationPose pipelines, which score 12.82% `Within` / 15.00% `Instruction`).
+- **User Study (30 participants, 1–5 scale):** **4.5 / 4.5** (Physical / Instruction) on single-object placement vs. **2.7 / 2.4** (`GPT-OSS-120B`) and **1.9 / 2.0** (`LayoutVLM`); **3.9 / 4.1** (Physical / Aesthetics) on whole-scene rollouts.
 
 ## Overview
 
@@ -147,7 +199,7 @@ python scripts/run_agent.py build-index --dataset imaginarium
 
 ```bash
 python scripts/run_agent.py generate \
-    -m "$(pwd)/checkpoints/<model_dir>" \
+    -m "$(pwd)/checkpoints/GALA-0.7B" \
     -i "I want a modern bedroom with a double bed, two nightstands, and a wardrobe." \
     -b "[[0,0],[4,0],[4,3.5],[0,3.5]]"
 ```
@@ -156,7 +208,7 @@ python scripts/run_agent.py generate \
 
 ```bash
 python scripts/run_agent.py edit \
-    -m "$(pwd)/checkpoints/<model_dir>" \
+    -m "$(pwd)/checkpoints/GALA-0.7B" \
     -s output/agent/generated_scene/generated_scene_layout.json \
     -i "Add a floor lamp to the right of the bed."
 ```
@@ -165,7 +217,7 @@ python scripts/run_agent.py edit \
 
 ```bash
 python scripts/run_agent.py batch \
-    -m "$(pwd)/checkpoints/<model_dir>" \
+    -m "$(pwd)/checkpoints/GALA-0.7B" \
     --jobs scenes.json \
     --gpus "0,1,2,3"
 ```
